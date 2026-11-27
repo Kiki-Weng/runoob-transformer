@@ -1,0 +1,19 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# python缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+
+# 日志、模型权重
+*.log
+*.bin
+*.safetensors
