@@ -43,7 +43,7 @@
 ### 旋转位置编码（RoPE）。更好的方案，现在的主流大模型用的是RoPE（Rotary Positional Embedding）。RoPE的思想是：把位置信息“旋转”进Query和Key里。
 ### 按距离衰减注意力（ALiBi）。它不加位置编码，而是直接给注意力分数加一个偏置，离得越远，分数越低。
 
-## 前馈网络（FNN）层
+## 前馈网络（FFN）层
 ### 每个Transformer层里，注意力之后还有一个前馈网络（Feed-Forward Network）。
 ### FFN重要的原因：注意力“聚合信息”，FFN“加工信息”。FFN有大量参数，是模型“记忆”知识的主要地方。没有FFN，Transformer的表达能力会大大降低。
 ### 原始用的是ReLU，现在主流的是SwiGLU。
