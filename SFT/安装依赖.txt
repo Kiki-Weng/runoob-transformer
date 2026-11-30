@@ -1,0 +1,25 @@
+# ============================================
+# 安装依赖（推荐用 conda 创建新环境）
+# ============================================
+
+# 创建新的 conda 环境
+conda create -n finetuning python=3.10 -y
+conda activate finetuning
+
+# 安装 PyTorch（根据你的 CUDA 版本选择合适的命令）
+# 访问 https://pytorch.org/get-started/locally/ 获取最新命令
+conda install pytorch pytorch-cuda=12.1 -c pytorch -c nvidia
+
+# 安装 HuggingFace 生态库
+pip install transformers datasets accelerate peft bitsandbytes
+
+# 安装 Unsloth（可选，更快的训练速度）
+pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+pip install --no-deps trl xformers
+
+# 或者用 LLaMA-Factory（一站式训练框架）
+git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git
+cd LLaMA-Factory
+pip install -e ".[torch,metrics]"
+
+echo "环境配置完成！"

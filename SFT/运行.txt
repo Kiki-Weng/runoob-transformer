@@ -1,0 +1,29 @@
+# ============================================
+# 使用 LLaMA-Factory 训练
+# ============================================
+
+# 方式一：启动 Web UI（最直观）
+cd LLaMA-Factory
+python src/train_web.py
+
+# 方式二：命令行训练（适合自动化）
+python src/train.py \
+    --model_name_or_path mistralai/Mistral-7B-v0.2 \
+    --dataset runoob_ecommerce \
+    --dataset_dir ./data \
+    --output_dir ./output/runoob-model \
+    --finetuning_type lora \
+    --quantization_bit 4 \
+    --lora_rank 16 \
+    --lora_alpha 16 \
+    --lora_dropout 0.05 \
+    --lora_target q_proj,v_proj,k_proj,o_proj,gate_proj,up_proj,down_proj \
+    --per_device_train_batch_size 4 \
+    --gradient_accumulation_steps 4 \
+    --lr_scheduler_type cosine \
+    --logging_steps 10 \
+    --save_strategy epoch \
+    --learning_rate 2e-5 \
+    --num_train_epochs 3 \
+    --fp16 true \
+    --plot_loss true
